@@ -1,187 +1,222 @@
 import React from "react";
+
+import {
+    BrowserRouter,
+    Switch,
+    Route,
+    Redirect
+} from "react-router-dom";
+
+import PrivateRoute from "./components/PrivateRoute";
 import ChatBot from "./components/ChatBot";
+
+// Auth
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import VerifyOtp from "./pages/auth/VerifyOtp";
+
+// Dashboards
 import CustomerDashboard from "./pages/dashboard/CustomerDashboard";
 import AdminDashboard from "./pages/dashboard/AdminDashboard";
-import Deposit from "./pages/transactions/Deposit";
-import Withdraw from "./pages/transactions/Withdraw";
-import Transfer from "./pages/transactions/Transfer";
+
+// Transactions
+import Deposit from "./pages/dashboard/Deposit";
+import Withdraw from "./pages/dashboard/Withdraw";
+import Transfer from "./pages/dashboard/Transfer";
 import TransactionHistory from "./pages/transactions/TransactionHistory";
+
+// QR Payment
+import QrPayment from "./components/QRPayment";
+
+// Investments
 import InvestmentDashboard from "./pages/investments/InvestmentDashboard";
 import MyInvestments from "./pages/investments/MyInvestments";
 import InvestmentCalculator from "./pages/investments/InvestmentCalculator";
-import {BrowserRouter, Switch, Route, Redirect} from "react-router-dom";
-import PrivateRoute from "./components/PrivateRoute";
+
+// Loans
 import LoanDashboard from "./pages/loans/LoanDashboard";
 import LoanApplication from "./pages/loans/LoanApplication";
 import EmiCalculator from "./pages/loans/EmiCalculator";
+
+// Admin
 import Analytics from "./pages/admin/Analytics";
 import UserManagement from "./pages/admin/UserManagement";
 import FraudMonitoring from "./pages/admin/FraudMonitoring";
+import CreditProfileManagement from "./pages/admin/CreditProfileManagement";
+import BankingOperations from "./pages/admin/BankingOperations";
 
 function App() {
 
-return (
+    return (
 
-<BrowserRouter>
+        <BrowserRouter>
 
-<Switch>
+            <Switch>
 
-<Route
-exact
-path="/"
-component={Login}
-/>
+                {/* Public Routes */}
 
-<Route
-path="/register"
-component={Register}
-/>
+                <Route
+                    exact
+                    path="/"
+                    component={Login}
+                />
 
-<Route
-path="/verify-otp"
-component={VerifyOtp}
-/>
+                <Route
+                    exact
+                    path="/register"
+                    component={Register}
+                />
 
-<Route
-exact
-path="/"
-component={Login}
-/>
+                <Route
+                    exact
+                    path="/verify-otp"
+                    component={VerifyOtp}
+                />
 
-<Route
-path="/register"
-component={Register}
-/>
+                {/* User Routes */}
 
-<Route
-path="/verify-otp"
-component={VerifyOtp}
-/>
-<PrivateRoute
-path="/dashboard"
-role="USER"
-component={CustomerDashboard}
-/>
+                <PrivateRoute
+                    exact
+                    path="/dashboard"
+                    role="USER"
+                    component={CustomerDashboard}
+                />
 
-<PrivateRoute
-path="/admin"
-role="ADMIN"
-component={AdminDashboard}
-/>
+                <PrivateRoute
+                    exact
+                    path="/deposit"
+                    role={["USER", "ADMIN"]}
+                    component={Deposit}
+                />
 
+                <PrivateRoute
+                    exact
+                    path="/withdraw"
+                    role={["USER", "ADMIN"]}
+                    component={Withdraw}
+                />
 
+                <PrivateRoute
+                    exact
+                    path="/transfer"
+                    role={["USER", "ADMIN"]}
+                    component={Transfer}
+                />
 
-<Redirect to="/" />
+                <PrivateRoute
+                    exact
+                    path="/transactions"
+                    role={["USER", "ADMIN"]}
+                    component={TransactionHistory}
+                />
 
-<PrivateRoute
-path="/dashboard"
-role="USER"
-component={CustomerDashboard}
-/>
+                <PrivateRoute
+                    exact
+                    path="/qr-payment"
+                    role={["USER", "ADMIN"]}
+                    component={QrPayment}
+                />
 
-<PrivateRoute
-path="/admin"
-role="ADMIN"
-component={AdminDashboard}
-/>
+                {/* Investments — USER sees full dashboard, ADMIN sees products-only page */}
+                <PrivateRoute
+                    exact
+                    path="/investments"
+                    role={["USER", "ADMIN"]}
+                    component={InvestmentDashboard}
+                />
 
-<PrivateRoute
-path="/deposit"
-role="USER"
-component={Deposit}
-/>
+                {/* My Investments — USER only */}
+                <PrivateRoute
+                    exact
+                    path="/my-investments"
+                    role="USER"
+                    component={MyInvestments}
+                />
 
-<PrivateRoute
-path="/withdraw"
-role="USER"
-component={Withdraw}
-/>
+                <PrivateRoute
+                    exact
+                    path="/investment-calculator"
+                    role={["USER", "ADMIN"]}
+                    component={InvestmentCalculator}
+                />
 
-<PrivateRoute
-path="/transfer"
-role="USER"
-component={Transfer}
-/>
+                <PrivateRoute
+                    exact
+                    path="/loans"
+                    role={["USER", "ADMIN"]}
+                    component={LoanDashboard}
+                />
 
-<PrivateRoute
-path="/transactions"
-role="USER"
-component={TransactionHistory}
-/>
+                <PrivateRoute
+                    exact
+                    path="/loan-application"
+                    role={["USER", "ADMIN"]}
+                    component={LoanApplication}
+                />
 
-<PrivateRoute
-path="/investments"
-role="USER"
-component={InvestmentDashboard}
-/>
+                <PrivateRoute
+                    exact
+                    path="/emi-calculator"
+                    role={["USER", "ADMIN"]}
+                    component={EmiCalculator}
+                />
 
-<PrivateRoute
-path="/my-investments"
-role="USER"
-component={MyInvestments}
-/>
+                {/* Admin Routes */}
 
-<PrivateRoute
-path="/investment-calculator"
-role="USER"
-component={InvestmentCalculator}
-/>
+                <PrivateRoute
+                    exact
+                    path="/admin"
+                    role="ADMIN"
+                    component={AdminDashboard}
+                />
 
-<PrivateRoute
-path="/loans"
-role="USER"
-component={LoanDashboard}
-/>
+                <PrivateRoute
+                    exact
+                    path="/analytics"
+                    role="ADMIN"
+                    component={Analytics}
+                />
 
-<PrivateRoute
-path="/loan-application"
-role="USER"
-component={LoanApplication}
-/>
+                <PrivateRoute
+                    exact
+                    path="/users"
+                    role="ADMIN"
+                    component={UserManagement}
+                />
 
-<PrivateRoute
-path="/emi-calculator"
-role="USER"
-component={EmiCalculator}
-/>
+                <PrivateRoute
+                    exact
+                    path="/fraud"
+                    role="ADMIN"
+                    component={FraudMonitoring}
+                />
 
-<PrivateRoute
-path="/analytics"
-role="ADMIN"
-component={Analytics}
-/>
+                <PrivateRoute
+                    exact
+                    path="/admin/credit-profiles"
+                    role="ADMIN"
+                    component={CreditProfileManagement}
+                />
 
-<PrivateRoute
-path="/users"
-role="ADMIN"
-component={UserManagement}
-/>
+                <PrivateRoute
+                    exact
+                    path="/admin/banking-ops"
+                    role="ADMIN"
+                    component={BankingOperations}
+                />
 
-<PrivateRoute
-path="/fraud"
-role="ADMIN"
-component={FraudMonitoring}
-/>
+                {/* Fallback */}
 
-</Switch>
+                <Redirect to="/" />
 
-<>
-<Switch>
+            </Switch>
 
-...
+            <ChatBot />
 
-</Switch>
+        </BrowserRouter>
 
-<ChatBot/>
+    );
 
-</>
-
-</BrowserRouter>
-
-);
 }
 
 export default App;

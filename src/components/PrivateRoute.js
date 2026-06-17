@@ -1,55 +1,29 @@
 import React from "react";
+import { Route, Redirect } from "react-router-dom";
 
-import {
-Route,
-Redirect
-}
-from "react-router-dom";
+function PrivateRoute({ component: Component, role, ...rest }) {
 
-import {
-isAuthenticated,
-getRole
-}
-from "../utils/auth";
+    return (
+        <Route
+            {...rest}
+            render={props => {
+                const token = localStorage.getItem("token");
+                const userRole = localStorage.getItem("role");
 
-function PrivateRoute({
-component:Component,
-role,
-...rest
-}) {
+                if (!token) {
+                    return <Redirect to="/" />;
+                }
 
-return (
+                const allowedRoles = Array.isArray(role) ? role : [role];
 
-<Route
-{...rest}
-render={props => {
+                if (role && !allowedRoles.includes(userRole)) {
+                    return <Redirect to="/" />;
+                }
 
-if(!isAuthenticated()){
-
-return (
-<Redirect to="/" />
-);
-}
-
-if(
-role &&
-getRole() !== role
-){
-
-return (
-<Redirect to="/" />
-);
-
-}
-
-return (
-<Component {...props}/>
-);
-
-}}
-/>
-
-);
+                return <Component {...props} />;
+            }}
+        />
+    );
 }
 
 export default PrivateRoute;
